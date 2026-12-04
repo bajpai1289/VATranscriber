@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video2srt"
+version = "0.1.0"
+description = "Offline video-to-SRT subtitle generator (faster-whisper / CTranslate2)"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  # Verified current as of 2026-12-04 (PyPI / GitHub releases).
+  "faster-whisper==1.2.1",
+  "ctranslate2==4.8.3",
+]
+
+[project.optional-dependencies]
+# NVIDIA runtime libs from pip (no CUDA Toolkit needed, driver only).
+# cuBLAS 12.8.4.1 verified; cuDNN / nvidia-ml-py bounded until you freeze a lock (see README).
+cuda = [
+  "nvidia-cublas-cu12==12.8.4.1",
+  "nvidia-cudnn-cu12>=9.1,<10",
+  "nvidia-ml-py>=12",
+]
+# Only for benchmarking Parakeet (ONNX). Unpinned on purpose: pin after it works for you.
+bench-extra = ["sherpa-onnx"]
+
+[project.scripts]
+video2srt = "video2srt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

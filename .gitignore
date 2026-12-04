@@ -1,0 +1,10 @@
+.venv/
+models/
+work/
+video/
+*.pcm
+__pycache__/
+*.egg-info/
+bench_results.json
+netproof.json
+*.wav
