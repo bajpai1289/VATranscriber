@@ -4,6 +4,10 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+class UserError(RuntimeError):
+    """An error whose message is meant to be shown to the user as-is (no traceback)."""
+
+
 OFFLINE_ENV = {
     "HF_HUB_OFFLINE": "1",
     "TRANSFORMERS_OFFLINE": "1",

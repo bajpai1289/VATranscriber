@@ -18,11 +18,13 @@ from typing import Callable
 
 import numpy as np
 
+from .config import UserError
+
 SAMPLE_RATE = 16_000
 _BYTES = 2  # s16le
 
 
-class MediaError(RuntimeError):
+class MediaError(UserError):
     pass
 
 
